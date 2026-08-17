@@ -4,29 +4,9 @@ Admin dashboard for scheduling and sending Telegram reminder sequences.
 
 ## Screenshots
 
-### Login
-
-![Login](docs/screenshots/01-login.png)
-
-### Dashboard
-
 ![Dashboard](docs/screenshots/02-dashboard.png)
 
-### Recipients
-
-![Recipients](docs/screenshots/03-recipients.png)
-
-### Reminders
-
-![Reminders](docs/screenshots/04-reminders.png)
-
-### Create reminder
-
 ![Create reminder](docs/screenshots/05-reminder-create.png)
-
-### Bot settings
-
-![Settings](docs/screenshots/06-settings.png)
 
 ## What you need
 
