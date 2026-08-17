@@ -28,44 +28,63 @@ Admin dashboard for scheduling and sending Telegram reminder sequences.
 
 ![Settings](docs/screenshots/06-settings.png)
 
-## Requirements
+## What you need
 
 - XAMPP (Apache + MySQL + PHP 8.0+)
 - PHP extensions: `pdo_mysql`, `curl`, `fileinfo`
 - A Telegram bot token from [@BotFather](https://t.me/BotFather)
 
-## Setup
+## Step-by-step setup
 
-1. Start **Apache** and **MySQL** in XAMPP.
-2. Open [http://localhost/telegram/install.php](http://localhost/telegram/install.php)  
+1. Install XAMPP and start **Apache** and **MySQL**.
+2. Clone into `htdocs`:
+   ```bash
+   cd C:\xampp\htdocs
+   git clone https://github.com/chewzees/telegram-reminder-teleops.git
+   ```
+3. If MySQL is not `root` with an empty password, edit `config/config.php`.
+4. Open the installer:
+   `http://localhost/telegram-reminder-teleops/install.php`  
    This creates the `teleops` database, tables, uploads folder, and default admin.
-3. Open **Bot Settings** in the sidebar after login and paste your Telegram bot token from [@BotFather](https://t.me/BotFather).
-   (You can still set `telegram_bot_token` in `config/config.php` as a fallback.)
-4. Adjust DB user/password in `config/config.php` if your MySQL is not the XAMPP default (`root` / empty).
-5. Delete `install.php` after a successful install.
-6. Sign in at [http://localhost/telegram/login.php](http://localhost/telegram/login.php)
+5. Delete `install.php` after it succeeds.
+6. Open login:
+   `http://localhost/telegram-reminder-teleops/login.php`
+7. Sign in with **`admin` / `admin123`**.
+8. Open **Bot Settings** (or `settings.php`) and paste your BotFather token. Save.
 
-**Default login:** `admin` / `admin123`
+Original nested path: `http://localhost/everything%20that%20work/telegram/login.php`
 
-## Scheduler
+## Step-by-step usage
 
-Automatic sends need a once-per-minute trigger.
+1. Open **Dashboard** to see counts and upcoming reminders.
+2. Open **Recipients** and add Telegram chat IDs / names.
+3. Open **Create reminder**, write the message sequence, pick recipients and send time, then save.
+4. Open **Reminders** to search, send now, or delete.
+5. Open a reminder to view delivery logs.
 
-### Option A — Windows Task Scheduler
+## Scheduler (needed for automatic sends)
+
+Run once per minute.
+
+**Windows Task Scheduler**
 
 ```
-php C:\xampp\htdocs\telegram\cron\scheduler.php
+php C:\xampp\htdocs\telegram-reminder-teleops\cron\scheduler.php
 ```
 
-Run every 1 minute.
-
-### Option B — Browser / curl ping
+**Browser / curl**
 
 ```
-http://localhost/telegram/cron/scheduler.php?key=teleops-cron
+http://localhost/telegram-reminder-teleops/cron/scheduler.php?key=teleops-cron
 ```
 
-The app also runs a lightweight due-check on authenticated API requests (about once per minute), so short demos work even without Task Scheduler.
+Short demos can still send from the dashboard without Task Scheduler.
+
+## If something goes wrong
+
+- **Installer error:** start MySQL and confirm `config/config.php` credentials.
+- **Messages not sending:** bot token missing/invalid, or recipient chat ID is wrong. Message the bot first from Telegram.
+- Change the default password before any public use.
 
 ## Stack
 
@@ -75,23 +94,3 @@ The app also runs a lightweight due-check on authenticated API requests (about o
 | Backend | PHP |
 | Database | MySQL |
 | Messaging | Telegram Bot API |
-
-## App pages
-
-- `login.php` — admin login
-- `dashboard.php` — stats + upcoming reminders
-- `recipients.php` — manage Telegram recipients
-- `reminders.php` — list / search / send / delete
-- `reminder-create.php` — compose reminder sequences
-- `reminder-view.php` — messages, recipients, delivery logs
-
-## API
-
-All routes are under `/telegram/api/...` (see `api/index.php`).
-
-## Notes
-
-- Uploaded media is stored in `uploads/` (50 MB limit).
-- Scheduler precision is about 60 seconds.
-- Change the default password before any public use.
-- This project uses **only** HTML, CSS, JavaScript, PHP, and MySQL — no Node.js, React, or npm.
